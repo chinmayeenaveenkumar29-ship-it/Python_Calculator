@@ -1,40 +1,38 @@
-def calculator():
-    print("Simple Calculator")
-    print("Operations: +  -  *  /")
 
-    while True:
-        try:
-            num1 = float(input("\nEnter first number: "))
-            num2 = float(input("Enter second number: "))
-        except ValueError:
-            print("Invalid input. Please enter valid numbers.")
-            continue
+# Simple Calculator
 
-        op = input("Choose an operation (+, -, *, /): ").strip()
+while True:
 
-        if op == "+":
-            result = num1 + num2
-        elif op == "-":
-            result = num1 - num2
-        elif op == "*":
-            result = num1 * num2
-        elif op == "/":
-            if num2 == 0:
-                print("Error: Cannot divide by zero.")
-                continue
-            result = num1 / num2
+    num1 = float(input("\nEnter first number: "))
+    num2 = float(input("Enter second number: "))
+
+    print("\nSelect an operation:")
+    print("1. Addition (+)")
+    print("2. Subtraction (-)")
+    print("3. Multiplication (*)")
+    print("4. Division (/)")
+    print("5. Exit")
+
+    choice = input("Enter your choice: ")
+
+    if choice == "1":
+        print("Result:", num1 + num2)
+
+    elif choice == "2":
+        print("Result:", num1 - num2)
+
+    elif choice == "3":
+        print("Result:", num1 * num2)
+
+    elif choice == "4":
+        if num2 != 0:
+            print("Result:", num1 / num2)
         else:
-            print("Invalid operation. Please choose +, -, *, or /.")
-            continue
+            print("Cannot divide by zero")
 
-        print(f"Result: {result}")
+    elif choice == "5":
+        print("Thank you for using the calculator!")
+        break
 
-        # 4. Ask if the user wants to continue
-        again = input("Calculate again? (y/n): ").strip().lower()
-        if again != "y":
-            print("Goodbye!")
-            break
-
-
-if __name__ == "__main__":
-    calculator()
+    else:
+        print("Invalid choice")
