@@ -1,34 +1,70 @@
+FILE_NAME = "tasks.txt"
 tasks = []
 
-# Load tasks if tasks.txt already exists
+# Load existing tasks if the file already exists
 try:
-    with open("tasks.txt", "r") as f:
-        for line in f:
-            tasks.append(line.strip())
+    with open(FILE_NAME, "r") as file:
+        for line in file:
+            clean_task = line.strip()
+            if clean_task != "":
+                tasks.append(clean_task)
 except FileNotFoundError:
     pass
 
+
+def save_tasks():
+    with open(FILE_NAME, "w") as file:
+        for task in tasks:
+            file.write(task + "\n")
+
+
 while True:
-    print("\n1. View  2. Add  3. Remove  4. Exit")
-    choice = input("Choose (1-4): ")
+    print("\n--- To-Do List ---")
+    print("1. View tasks")
+    print("2. Add task")
+    print("3. Remove task")
+    print("4. Exit")
+
+    choice = input("Enter your choice (1-4): ").strip()
 
     if choice == "1":
-        for i in range(len(tasks)):
-            print(i + 1, tasks[i])
+        if len(tasks) == 0:
+            print("No tasks yet.")
+        else:
+            for i in range(len(tasks)):
+                print(str(i + 1) + ". " + tasks[i])
 
     elif choice == "2":
-        task = input("Enter task: ")
-        tasks.append(task)
-        with open("tasks.txt", "w") as f:
-            for t in tasks:
-                f.write(t + "\n")
+        new_task = input("Enter a task: ").strip()
+        if new_task != "":
+            tasks.append(new_task)
+            save_tasks()
+            print("Task added!")
+        else:
+            print("Task cannot be empty.")
 
     elif choice == "3":
-        num = int(input("Task number to remove: "))
-        tasks.pop(num - 1)
-        with open("tasks.txt", "w") as f:
-            for t in tasks:
-                f.write(t + "\n")
+        if len(tasks) == 0:
+            print("No tasks to remove.")
+        else:
+            for i in range(len(tasks)):
+                print(str(i + 1) + ". " + tasks[i])
+            num = input("Enter task number to remove: ").strip()
+            if num.isdigit():
+                index = int(num) - 1
+                if 0 <= index < len(tasks):
+                    removed = tasks.pop(index)
+                    save_tasks()
+                    print("Removed:", removed)
+                else:
+                    print("Invalid task number.")
+            else:
+                print("Please enter a valid number.")
 
     elif choice == "4":
+        save_tasks()
+        print("Goodbye!")
         break
+
+    else:
+        print("Please choose 1, 2, 3, or 4.")
